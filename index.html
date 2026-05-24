@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arabești Shop · Parfumuri Arabești Originale</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#C9A96E;--gold-light:#E8D5A3;--gold-dark:#8B6914;--cream:#FAF6F0;--dark:#1A1209;--dark2:#2D2010;--text:#3D2B0F;--muted:#8B7355;--border:rgba(201,169,110,0.25)}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+nav{background:var(--dark);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200}
+.logo{font-family:'Cinzel',serif;color:var(--gold);font-size:1.3rem;letter-spacing:0.12em;text-decoration:none}
+.logo span{font-size:0.6rem;display:block;color:var(--gold-light);letter-spacing:0.3em;font-weight:300;margin-top:-2px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.cart-btn{background:var(--gold);color:var(--dark);border:none;padding:9px 22px;font-family:'Jost',sans-serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer}
+.cart-btn:hover{background:var(--gold-light)}
+.hero{background:var(--dark);min-height:420px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;position:relative}
+.hero::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(201,169,110,0.03) 0,rgba(201,169,110,0.03) 1px,transparent 1px,transparent 48px);pointer-events:none}
+.hero-text{padding:4rem 3.5rem;display:flex;flex-direction:column;justify-content:center;z-index:1}
+.hero-eyebrow{font-size:0.66rem;letter-spacing:0.45em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:#FAF6F0;line-height:1.12;margin-bottom:1.2rem}
+.hero-title em{color:var(--gold);font-style:italic}
+.hero-sub{color:rgba(255,255,255,0.45);font-size:0.88rem;line-height:1.75;margin-bottom:2rem;max-width:340px}
+.btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:13px 36px;font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;width:fit-content}
+.btn-outline:hover{background:var(--gold);color:var(--dark)}
+.hero-visual{display:flex;align-items:center;justify-content:center;padding:2rem;z-index:1}
+.strip{background:var(--gold);display:flex;align-items:center;justify-content:center;gap:3rem;padding:12px 2rem;flex-wrap:wrap}
+.strip-item{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--dark);white-space:nowrap}
+.strip-dot{color:rgba(26,18,9,0.35)}
+.cat-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 3rem;background:#fff;position:sticky;top:68px;z-index:100;overflow-x:auto}
+.cat-tab{padding:1rem 2rem;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);transition:all 0.2s;font-family:'Jost',sans-serif;background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap}
+.cat-tab.active{color:var(--gold-dark);border-bottom-color:var(--gold)}
+.section{padding:3.5rem 3rem}
+.section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2rem;border-bottom:1px solid var(--border);padding-bottom:1rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:400}
+.products-count{font-size:0.75rem;color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.5rem}
+.product-card{background:#fff;border:1px solid var(--border);cursor:pointer;transition:transform 0.25s,box-shadow 0.25s;overflow:hidden}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(201,169,110,0.18)}
+.product-card.hidden{display:none}
+.product-img{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:contain;padding:16px}
+.product-badge{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--dark);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:4px 10px;font-family:'Jost',sans-serif}
+.product-info{padding:1rem 1.3rem 1.3rem}
+.product-origin{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;margin-bottom:5px;line-height:1.3}
+.product-notes{font-size:0.75rem;color:var(--muted);margin-bottom:14px;font-style:italic;line-height:1.5}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600}
+.add-btn{background:var(--dark);color:var(--gold);border:none;padding:8px 16px;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;font-family:'Jost',sans-serif;cursor:pointer;transition:background 0.2s}
+.add-btn:hover{background:var(--gold);color:var(--dark)}
+.features{background:var(--dark2);display:grid;grid-template-columns:repeat(3,1fr)}
+.feature{padding:2.5rem 2rem;border-right:1px solid rgba(201,169,110,0.1);text-align:center}
+.feature:last-child{border-right:none}
+.feature-icon{font-size:1.8rem;margin-bottom:1rem}
+.feature-title{font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.15em;color:var(--gold);margin-bottom:10px;text-transform:uppercase}
+.feature-text{font-size:0.8rem;color:rgba(255,255,255,0.4);line-height:1.65}
+.newsletter{padding:4rem 3rem;text-align:center;border-top:1px solid var(--border)}
+.nl-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;margin-bottom:0.5rem}
+.nl-sub{font-size:0.85rem;color:var(--muted);margin-bottom:1.8rem}
+.nl-form{display:flex;max-width:420px;margin:0 auto}
+.nl-input{flex:1;padding:12px 16px;border:1px solid var(--border);background:#fff;font-family:'Jost',sans-serif;font-size:0.85rem;outline:none}
+.nl-input:focus{border-color:var(--gold)}
+.nl-submit{background:var(--dark);color:var(--gold);border:none;padding:12px 24px;font-family:'Jost',sans-serif;font-size:0.75rem;letter-spacing:0.12em;cursor:pointer}
+.nl-submit:hover{background:var(--gold);color:var(--dark)}
+footer{background:var(--dark);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(201,169,110,0.12)}
+.footer-logo{font-family:'Cinzel',serif;color:var(--gold);font-size:1rem;letter-spacing:0.15em}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{color:rgba(255,255,255,0.3);font-size:0.72rem;text-decoration:none}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{color:rgba(255,255,255,0.2);font-size:0.72rem}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--cream);max-width:900px;width:100%;max-height:92vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.modal-img{display:flex;align-items:center;justify-content:center;min-height:360px;padding:2rem}
+.modal-img img{max-width:100%;max-height:400px;object-fit:contain}
+.modal-body{padding:2.5rem 2rem;display:flex;flex-direction:column;justify-content:center}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted);line-height:1;z-index:1}
+.modal-badge{display:inline-block;background:var(--gold);color:var(--dark);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:4px 12px;margin-bottom:1rem;font-family:'Jost',sans-serif}
+.modal-name{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;margin-bottom:0.4rem;line-height:1.2}
+.modal-origin{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.modal-divider{border:none;border-top:1px solid var(--border);margin:1.2rem 0}
+.modal-price{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;margin-bottom:0.3rem}
+.modal-ml{font-size:0.8rem;color:var(--muted);margin-bottom:1.5rem}
+.modal-notes-label{font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
+.modal-notes{font-size:0.9rem;font-style:italic;margin-bottom:1.8rem;line-height:1.6}
+.qty-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.qty-label{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.qty-ctrl{display:flex;align-items:center;border:1px solid var(--border)}
+.qty-ctrl button{background:none;border:none;padding:7px 14px;cursor:pointer;font-size:1rem;color:var(--text)}
+.qty-ctrl span{padding:0 14px;font-size:0.9rem;min-width:36px;text-align:center}
+.btn-add-modal{background:var(--dark);color:var(--gold);border:none;padding:14px 0;width:100%;font-family:'Jost',sans-serif;font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;margin-bottom:0.8rem;transition:background 0.2s}
+.btn-add-modal:hover{background:var(--gold);color:var(--dark)}
+.btn-wish{background:transparent;color:var(--text);border:1px solid var(--border);padding:12px 0;width:100%;font-family:'Jost',sans-serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer}
+.btn-wish:hover{border-color:var(--gold);color:var(--gold)}
+.pay-icons{display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap}
+.pay-icon{background:#f5f5f5;border:1px solid #ddd;padding:4px 10px;font-size:0.65rem;color:#555;border-radius:2px}
+.toast{position:fixed;bottom:28px;right:28px;background:var(--dark);color:var(--gold);padding:13px 26px;font-size:0.8rem;letter-spacing:0.1em;border:1px solid var(--gold);opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none;z-index:999;font-family:'Jost',sans-serif}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr}.hero-visual{display:none}
+  .features{grid-template-columns:1fr}.feature{border-right:none;border-bottom:1px solid rgba(201,169,110,0.1)}
+  .nav-links{display:none}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+  .modal{grid-template-columns:1fr}.modal-img{min-height:220px}
+  .section{padding:2rem 1rem}
+}
+
+/* CART */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:600;display:none;justify-content:flex-end}
+.cart-overlay.open{display:flex}
+.cart-panel{background:#fff;width:100%;max-width:420px;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.cart-header{background:var(--dark);padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-family:'Cinzel',serif;color:var(--gold);font-size:1rem;letter-spacing:0.1em}
+.cart-close{background:none;border:none;color:rgba(255,255,255,0.6);font-size:1.4rem;cursor:pointer}
+.cart-close:hover{color:var(--gold)}
+.cart-items{flex:1;padding:1.5rem;display:flex;flex-direction:column;gap:1rem}
+.cart-empty{text-align:center;color:var(--muted);font-size:0.9rem;padding:3rem 0;font-style:italic}
+.cart-item{display:flex;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.cart-item-img{width:70px;height:70px;object-fit:contain;background:#f5f5f5;padding:4px;flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:1rem;margin-bottom:4px;line-height:1.3}
+.cart-item-price{font-size:0.85rem;color:var(--gold-dark);font-weight:500}
+.cart-item-qty{display:flex;align-items:center;gap:0.5rem;margin-top:6px}
+.cart-item-qty button{background:var(--border);border:none;width:24px;height:24px;cursor:pointer;font-size:0.9rem;border-radius:2px}
+.cart-item-qty span{font-size:0.85rem;min-width:20px;text-align:center}
+.cart-item-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:0;align-self:flex-start}
+.cart-item-remove:hover{color:red}
+.cart-footer{padding:1.5rem;border-top:1px solid var(--border);background:#faf9f7}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
+.cart-total-label{font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.cart-total-price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600}
+.btn-checkout{background:var(--dark);color:var(--gold);border:none;padding:15px 0;width:100%;font-family:'Jost',sans-serif;font-size:0.82rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;margin-bottom:0.8rem;transition:background 0.2s}
+.btn-checkout:hover{background:var(--gold);color:var(--dark)}
+.btn-continue{background:transparent;border:1px solid var(--border);color:var(--text);padding:12px 0;width:100%;font-family:'Jost',sans-serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer}
+.btn-continue:hover{border-color:var(--gold)}
+
+/* POPUP OFFER */
+.popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:700;display:flex;align-items:center;justify-content:center;padding:1rem}
+.popup-box{background:linear-gradient(135deg,#1A1209 0%,#2D2010 50%,#1A1209 100%);border:1px solid #C9A96E;max-width:420px;width:100%;padding:2.5rem 2rem;position:relative;text-align:center}
+.popup-box::before{content:'';position:absolute;inset:4px;border:1px solid rgba(201,169,110,0.2);pointer-events:none}
+.popup-close{position:absolute;top:1rem;right:1rem;background:none;border:1px solid rgba(201,169,110,0.3);color:#C9A96E;width:28px;height:28px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.popup-close:hover{background:#C9A96E;color:#1A1209}
+.popup-icon{font-size:2.5rem;margin-bottom:1rem}
+.popup-tag{display:inline-block;background:#C9A96E;color:#1A1209;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;padding:4px 14px;font-family:Jost,sans-serif;margin-bottom:1.2rem}
+.popup-title{font-family:Cormorant Garamond,serif;font-size:1.6rem;font-weight:300;color:#FAF6F0;line-height:1.3;margin-bottom:0.8rem}
+.popup-title strong{color:#C9A96E}
+.popup-sub{font-size:0.82rem;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;font-family:Jost,sans-serif;line-height:1.6}
+.popup-divider{display:flex;align-items:center;gap:0.8rem;margin-bottom:1.5rem}
+.popup-divider::before,.popup-divider::after{content:'';flex:1;height:1px;background:rgba(201,169,110,0.3)}
+.popup-divider span{font-size:0.6rem;letter-spacing:0.2em;color:#C9A96E;text-transform:uppercase;font-family:Jost,sans-serif}
+.popup-btn{background:#C9A96E;color:#1A1209;border:none;padding:14px 32px;width:100%;font-family:Jost,sans-serif;font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;margin-bottom:0.8rem;font-weight:500;transition:background 0.2s}
+.popup-btn:hover{background:#E8D5A3}
+.popup-skip{background:none;border:none;color:rgba(255,255,255,0.3);font-size:0.72rem;cursor:pointer;font-family:Jost,sans-serif;letter-spacing:0.1em}
+.popup-skip:hover{color:rgba(255,255,255,0.6)}
+
+/* ORDER FORM */
+.order-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:600;display:none;align-items:center;justify-content:center;padding:1rem}
+.order-overlay.open{display:flex}
+.order-box{background:var(--cream);max-width:480px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.order-header{background:var(--dark);padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.order-header h3{font-family:"Cinzel",serif;color:var(--gold);font-size:1rem;letter-spacing:0.1em}
+.order-close{background:none;border:none;color:rgba(255,255,255,0.6);font-size:1.4rem;cursor:pointer}
+.order-body{padding:1.5rem}
+.order-summary{background:#f5f0e8;padding:1rem;margin-bottom:1.2rem;border:1px solid var(--border)}
+.order-summary-title{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;font-family:"Jost",sans-serif}
+.order-summary-item{font-size:0.85rem;color:var(--text);margin-bottom:3px}
+.order-summary-total{font-family:"Cormorant Garamond",serif;font-size:1.2rem;font-weight:600;margin-top:0.6rem;color:var(--text)}
+.form-group{margin-bottom:1rem}
+.form-label{display:block;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-family:"Jost",sans-serif}
+.form-input{width:100%;padding:11px 14px;border:1px solid var(--border);background:#fff;font-family:"Jost",sans-serif;font-size:0.85rem;outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--gold)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem}
+.btn-order{background:var(--dark);color:var(--gold);border:none;padding:15px 0;width:100%;font-family:"Jost",sans-serif;font-size:0.82rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;margin-top:1rem;transition:background 0.2s}
+.btn-order:hover{background:var(--gold);color:var(--dark)}
+.order-note{font-size:0.72rem;color:var(--muted);text-align:center;margin-top:0.8rem;font-style:italic}
+.order-success{text-align:center;padding:2rem}
+.order-success-icon{font-size:3rem;margin-bottom:1rem}
+.order-success-title{font-family:"Cormorant Garamond",serif;font-size:1.8rem;color:var(--text);margin-bottom:0.5rem}
+.order-success-sub{font-size:0.85rem;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#" style="display:flex;align-items:center;gap:0.8rem;text-decoration:none">
+  <svg width="48" height="48" viewBox="0 0 48 48" style="flex-shrink:0">
+    <!-- Moon and star - classic Arabic symbol -->
+    <circle cx="22" cy="24" r="14" fill="none" stroke="#C9A96E" stroke-width="1.2"/>
+    <circle cx="27" cy="20" r="10" fill="#1A1209"/>
+    <!-- Star -->
+    <polygon points="38,10 39.5,14.5 44,14.5 40.5,17.5 42,22 38,19 34,22 35.5,17.5 32,14.5 36.5,14.5" fill="#C9A96E"/>
+    <!-- Arabic geometric pattern inside circle -->
+    <circle cx="22" cy="24" r="8" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.5"/>
+    <line x1="22" y1="10" x2="22" y2="38" stroke="#C9A96E" stroke-width="0.4" opacity="0.3"/>
+    <line x1="8" y1="24" x2="36" y2="24" stroke="#C9A96E" stroke-width="0.4" opacity="0.3"/>
+    <line x1="12" y1="14" x2="32" y2="34" stroke="#C9A96E" stroke-width="0.4" opacity="0.3"/>
+    <line x1="32" y1="14" x2="12" y2="34" stroke="#C9A96E" stroke-width="0.4" opacity="0.3"/>
+    <!-- Center gem -->
+    <circle cx="22" cy="24" r="3" fill="#C9A96E" opacity="0.8"/>
+  </svg>
+  <div>
+    <div style="font-family:Cinzel,serif;color:#C9A96E;font-size:1.3rem;letter-spacing:0.12em">Arabești Shop</div>
+    <div style="font-size:0.6rem;color:#E8D5A3;letter-spacing:0.3em;font-weight:300;margin-top:-2px">Parfumuri Arabești Originale</div>
+  </div>
+</a>
+  <ul class="nav-links">
+    <li><a onclick="filterCat('Toate')" class="active" id="nav-toate">Toate</a></li>
+    <li><a onclick="filterCat('Seturi')" id="nav-seturi">Seturi</a></li>
+    <li><a onclick="filterCat('Opulent')" id="nav-opulent">Opulent</a></li>
+    <li><a onclick="filterCat('Parfumuri')" id="nav-parfumuri">Parfumuri</a></li>
+    <li><a onclick="filterCat('Jean Paul Gaultier')" id="nav-jpg">Jean Paul Gaultier</a></li>
+    <li><a onclick="filterCat('Tom Ford')" id="nav-tomford">Tom Ford</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="cart-btn" id="cart-btn" onclick="openCart()">Coș (0)</button>
+</nav>
+
+<section class="hero" style="display:block;min-height:auto;position:relative;overflow:hidden">
+  <!-- Hero background image -->
+  <div style="position:relative;width:100%;min-height:520px;display:flex;align-items:center;justify-content:center">
+    <img src="data:image/jpeg;base64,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" alt="Arabesti Shop" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center">
+    <!-- Dark overlay -->
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(10,6,2,0.45) 0%, rgba(10,6,2,0.65) 60%, rgba(10,6,2,0.9) 100%)"></div>
+    <!-- Decorative arch overlay -->
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center top, rgba(201,169,110,0.08) 0%, transparent 60%)"></div>
+    <!-- Content -->
+    <div style="position:relative;z-index:2;text-align:center;padding:3rem 1.5rem;max-width:700px;margin:0 auto">
+      <!-- Arabic decorative line -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1.2rem">
+        <div style="height:1px;width:60px;background:linear-gradient(to right,transparent,#C9A96E)"></div>
+        <svg width="20" height="20" viewBox="0 0 20 20"><polygon points="10,1 12,7 18,7 13,11 15,17 10,13 5,17 7,11 2,7 8,7" fill="#C9A96E" opacity="0.8"/></svg>
+        <div style="height:1px;width:60px;background:linear-gradient(to left,transparent,#C9A96E)"></div>
+      </div>
+      <p style="font-size:0.65rem;letter-spacing:0.5em;text-transform:uppercase;color:#C9A96E;margin-bottom:1rem;font-family:Jost,sans-serif">Colecție exclusivă · 2025</p>
+      <h1 style="font-family:Cormorant Garamond,serif;font-size:clamp(2rem,6vw,3.5rem);font-weight:300;color:#FAF6F0;line-height:1.1;margin-bottom:1rem">Arta parfumului<br><em style="color:#C9A96E;font-style:italic">oriental autentic</em></h1>
+      <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;line-height:1.7;margin-bottom:2rem;font-family:Jost,sans-serif">Parfumuri arabești originale, aduse direct din Dubai.<br>Oud, misk, ambră și trandafir în formule ce dăinuie ore întregi.</p>
+      <button onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})" style="background:transparent;border:1px solid #C9A96E;color:#C9A96E;padding:14px 40px;font-family:Jost,sans-serif;font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all 0.3s" onmouseover="this.style.background='#C9A96E';this.style.color='#1A1209'" onmouseout="this.style.background='transparent';this.style.color='#C9A96E'">Descoperă colecția</button>
+      <!-- Stats -->
+      <div style="display:flex;justify-content:center;gap:2.5rem;margin-top:2.5rem;flex-wrap:wrap">
+        <div style="text-align:center">
+          <div style="font-family:Cormorant Garamond,serif;font-size:1.4rem;color:#C9A96E;font-weight:600">100%</div>
+          <div style="font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.45);font-family:Jost,sans-serif">Originale</div>
+        </div>
+        <div style="width:1px;background:rgba(201,169,110,0.2)"></div>
+        <div style="text-align:center">
+          <div style="font-family:Cormorant Garamond,serif;font-size:1.4rem;color:#C9A96E;font-weight:600">24-48h</div>
+          <div style="font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.45);font-family:Jost,sans-serif">Livrare</div>
+        </div>
+        <div style="width:1px;background:rgba(201,169,110,0.2)"></div>
+        <div style="text-align:center">
+          <div style="font-family:Cormorant Garamond,serif;font-size:1.4rem;color:#C9A96E;font-weight:600">14 zile</div>
+          <div style="font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.45);font-family:Jost,sans-serif">Retur gratuit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <span class="strip-item">✦ Livrare gratuită peste 250 lei</span>
+  <span class="strip-dot">·</span>
+  <span class="strip-item">Produse 100% originale</span>
+  <span class="strip-dot">·</span>
+  <span class="strip-item">Retur 14 zile</span>
+  <span class="strip-dot">·</span>
+  <span class="strip-item">Plată cu cardul</span>
+</div>
+
+<div class="cat-tabs" id="products-section">
+  <button class="cat-tab active" onclick="filterCat('Toate')" id="tab-toate">Toate (40)</button>
+  <button class="cat-tab" onclick="filterCat('Seturi')" id="tab-seturi">Seturi</button>
+  <button class="cat-tab" onclick="filterCat('Opulent')" id="tab-opulent">Opulent</button>
+  <button class="cat-tab" onclick="filterCat('Parfumuri')" id="tab-parfumuri">Parfumuri</button>
+  <button class="cat-tab" onclick="filterCat('Jean Paul Gaultier')" id="tab-jpg">Jean Paul Gaultier</button>
+  <button class="cat-tab" onclick="filterCat('Tom Ford')" id="tab-tomford">Tom Ford</button>
+</div>
+
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title" id="section-title">Toate produsele</h2>
+    <span class="products-count" id="products-count">14 produse</span>
+  </div>
+  <div class="products" id="products-grid"></div>
+</section>
+
+<section class="features">
+  <div class="feature"><div class="feature-icon">🕌</div><div class="feature-title">Origine autentică</div><div class="feature-text">Importate direct de la producători de renume din UAE și Dubai</div></div>
+  <div class="feature"><div class="feature-icon">💳</div><div class="feature-title">Plată securizată</div><div class="feature-text">Plătești în siguranță cu cardul, PayPal sau ramburs la livrare</div></div>
+  <div class="feature"><div class="feature-icon">🚚</div><div class="feature-title">Livrare rapidă</div><div class="feature-text">Livrare în 24-48h pe teritoriul României, ambalaj cadou inclus</div></div>
+</section>
+
+<section class="newsletter">
+  <h2 class="nl-title">Primește ofertele exclusive</h2>
+  <p class="nl-sub">Abonează-te și beneficiezi de 10% reducere la prima comandă</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="adresa ta de email">
+    <button class="nl-submit" onclick="this.textContent='✓ Abonat'">Abonare</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo" style="display:flex;align-items:center;gap:0.6rem">
+  <svg width="28" height="28" viewBox="0 0 48 48">
+    <circle cx="22" cy="24" r="14" fill="none" stroke="#C9A96E" stroke-width="1.2"/>
+    <circle cx="27" cy="20" r="10" fill="#1A1209"/>
+    <polygon points="38,10 39.5,14.5 44,14.5 40.5,17.5 42,22 38,19 34,22 35.5,17.5 32,14.5 36.5,14.5" fill="#C9A96E"/>
+    <circle cx="22" cy="24" r="3" fill="#C9A96E" opacity="0.8"/>
+  </svg>
+  ARABEȘTI SHOP
+</div>
+  <div class="footer-links">
+    <a href="#">Termeni și condiții</a>
+    <a href="#">Confidențialitate</a>
+    <a href="#">Contact</a>
+    <a href="#">ANPC</a>
+  </div>
+  <div class="footer-copy">© 2025 Arabești Shop · Toate drepturile rezervate</div>
+</footer>
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-img" id="modal-img-wrap">
+      <img id="modal-img" src="" alt="">
+    </div>
+    <div class="modal-body">
+      <div id="modal-badge"></div>
+      <div class="modal-name" id="modal-name"></div>
+      <div class="modal-origin" id="modal-origin"></div>
+      <hr class="modal-divider">
+      <div class="modal-price" id="modal-price"></div>
+      <div class="modal-ml" id="modal-ml"></div>
+      <div class="modal-notes-label">Note olfactive</div>
+      <div class="modal-notes" id="modal-notes"></div>
+      <div class="qty-row">
+        <span class="qty-label">Cantitate</span>
+        <div class="qty-ctrl">
+          <button onclick="changeQty(-1)">−</button>
+          <span id="qty">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+      <button class="btn-add-modal" onclick="addToCart()">+ Adaugă în coș</button>
+      <button class="btn-wish">♡ Adaugă la favorite</button>
+      <div class="pay-icons">
+        <span class="pay-icon">💳 Card</span>
+        <span class="pay-icon">PayPal</span>
+        <span class="pay-icon">Ramburs</span>
+        <span class="pay-icon">🔒 Securizat</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- CART PANEL -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCartOutside(event)">
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h3>Coșul tău</h3>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty" id="cart-empty">Coșul tău este gol</div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-price" id="cart-total-price">0 lei</span>
+      </div>
+      <button class="btn-checkout" onclick="openOrderForm()">Finalizează comanda</button>
+      <button class="btn-continue" onclick="closeCart()">Continuă cumpărăturile</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- OFFER POPUP -->
+<div class="popup-overlay" id="popup-overlay">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div class="popup-icon">🎁</div>
+    <div class="popup-tag">Ofertă specială</div>
+    <h2 class="popup-title">La comenzi de <strong>minimum 350 lei</strong> primești un parfum <strong>CADOU de 100ml</strong></h2>
+    <p class="popup-sub">+ Transport GRATUIT pe toată România<br>Profită acum de oferta noastră exclusivă!</p>
+    <div class="popup-divider"><span>și nu uita</span></div>
+    <p style="font-size:0.78rem;color:rgba(255,255,255,0.4);margin-bottom:1.5rem;font-family:Jost,sans-serif">Retur gratuit 14 zile · Produse 100% originale</p>
+    <button class="popup-btn" onclick="closePopup();document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">Descoperă produsele</button>
+    <button class="popup-skip" onclick="closePopup()">Nu mulțumesc</button>
+  </div>
+</div>
+
+
+<!-- ORDER FORM -->
+<div class="order-overlay" id="order-overlay">
+  <div class="order-box">
+    <div class="order-header">
+      <h3>Finalizează comanda</h3>
+      <button class="order-close" onclick="closeOrderForm()">✕</button>
+    </div>
+    <div class="order-body" id="order-body">
+      <!-- Summary -->
+      <div class="order-summary">
+        <div class="order-summary-title">Sumar comandă</div>
+        <div id="order-summary-items"></div>
+        <div class="order-summary-total" id="order-summary-total"></div>
+      </div>
+      <!-- Form -->
+      <div class="form-group">
+        <label class="form-label">Nume complet *</label>
+        <input class="form-input" id="order-name" type="text" placeholder="Ex: Ion Popescu">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Număr de telefon *</label>
+        <input class="form-input" id="order-phone" type="tel" placeholder="Ex: 07xx xxx xxx">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email (opțional)</label>
+        <input class="form-input" id="order-email" type="email" placeholder="Ex: email@gmail.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Județ *</label>
+        <input class="form-input" id="order-judet" type="text" placeholder="Ex: București">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Adresă completă *</label>
+        <input class="form-input" id="order-address" type="text" placeholder="Stradă, număr, bloc, apartament">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Observații (opțional)</label>
+        <input class="form-input" id="order-obs" type="text" placeholder="Ex: Sună înainte de livrare">
+      </div>
+      <button class="btn-order" onclick="submitOrder()">Trimite comanda — Plată ramburs</button>
+      <p class="order-note">🔒 Plata se face ramburs la livrare · Livrare 24-48h</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Adăugat în coș ✓</div>
+
+<script>
+const products = [
+  {name:"Lattafa Set Opulent Collection",origin:"Lattafa · Dubai",notes:"Set 4 miniaturi · oud, misk, ambră, trandafir",price:"139.99 lei",ml:"4 x 25ml",badge:"Bestseller",bg:"#FAF6F0",cat:"Seturi",img:"imgs/set_col.jpg"},
+  {name:"Set Opulent Dubai + Blue Elixir",origin:"Lattafa · Dubai",notes:"Set 2 parfumuri + 2 miniaturi, floral oriental și oud",price:"149.99 lei",ml:"2 x 100ml + 2 x 10ml",badge:"Ofertă",bg:"#FAF6F0",cat:"Seturi",img:"imgs/set_opulent2.jpg"},
+  {name:"Lattafa Opulent Dubai",origin:"Lattafa · Dubai",notes:"Floral oriental, trandafir, oud, mosc alb",price:"89.99 lei",ml:"100ml",badge:"Nou",bg:"#FAF6F0",cat:"Opulent",img:"imgs/opulent_dubai.jpg"},
+  {name:"Lattafa Opulent Oud",origin:"Lattafa · Dubai",notes:"Oud autentic, lemn de santal, ambră caldă",price:"84.99 lei",ml:"100ml",badge:null,bg:"#FAF6F0",cat:"Opulent",img:"imgs/opulent_oud.jpg"},
+  {name:"Lattafa Elixir Blue Oud",origin:"Lattafa · Dubai",notes:"Oud albastru, bergamotă, cedru, misk",price:"111.98 lei",ml:"100ml",badge:"Exclusiv",bg:"#FAF6F0",cat:"Opulent",img:"imgs/elixir_blue.jpg"},
+  {name:"Lattafa Khamrah Dukhan",origin:"Lattafa · Dubai",notes:"Oud, lemn de santal, ambră, condimente orientale",price:"180.98 lei",ml:"100ml",badge:"Nou",bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/dukhan.jpg"},
+  {name:"Cranberry Musk",origin:"Lattafa · Dubai",notes:"Merișor, mosc alb, trandafir, vanilie",price:"129.98 lei",ml:"100ml",badge:null,bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/cranberry.jpg"},
+  {name:"Blueberry Musk",origin:"Lattafa · Dubai",notes:"Afine, mosc albastru, cedru, ambră",price:"129.98 lei",ml:"100ml",badge:null,bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/blueberry.jpg"},
+  {name:"Lattafa Eclaire",origin:"Lattafa · Dubai",notes:"Floral pudrat, iris, mosc alb, lemn de santal",price:"160.98 lei",ml:"100ml",badge:"Nou",bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/eclaire.jpg"},
+  {name:"Fakhar Man Lattafa",origin:"Lattafa · Dubai",notes:"Oud, piele, lemn de cedru, ambră neagră",price:"129.98 lei",ml:"100ml",badge:null,bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/fakhar.jpg"},
+  {name:"Signature Blue Rave",origin:"Rave · Dubai",notes:"Bergamotă, cedru albastru, mosc, ambră",price:"119.98 lei",ml:"100ml",badge:null,bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/signature.jpg"},
+  {name:"Maahir Lattafa",origin:"Lattafa · Dubai",notes:"Floral oriental, trandafir, oud, mosc cald",price:"169.98 lei",ml:"100ml",badge:null,bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/maahir.jpg"},
+  {name:"Badee Al Oud For Glory",origin:"Lattafa · Dubai",notes:"Oud negru, lemn de santal, ambră, patchouli",price:"150.98 lei",ml:"100ml",badge:null,bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/badee_black.jpg"},
+  {name:"Badee Al Oud Noble Blush",origin:"Lattafa · Dubai",notes:"Trandafir, mosc roz, lemn de santal, ambră",price:"154.98 lei",ml:"100ml",badge:null,bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/badee_pink.jpg"},
+  {name:"Lattafa Asad Elixir",origin:"Lattafa · Dubai",notes:"Oud, piele, lemn de cedru, ambră neagră, mosc",price:"159.98 lei",ml:"100ml",badge:"Nou",bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/asad_elixir.jpg"},
+  {name:"Lattafa Yara Tous",origin:"Lattafa · Dubai",notes:"Floral fructat, trandafir, mosc alb, vanilie",price:"149.98 lei",ml:"100ml",badge:"Nou",bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/yara_tous.jpg"},
+  {name:"Yara Elixir",origin:"Lattafa · Dubai",notes:"Trandafir, fructe roșii, mosc roz, santal",price:"155.98 lei",ml:"100ml",badge:null,bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/yara_elixir.jpg"},
+  {name:"Yara Collection Set",origin:"Lattafa · Dubai",notes:"Set 4 miniaturi · toate variantele Yara",price:"139.98 lei",ml:"4 x 5ml",badge:"Ofertă",bg:"#FAF6F0",cat:"Seturi",img:"imgs/yara_set.jpg"},
+  {name:"Asad Collection Set",origin:"Lattafa · Dubai",notes:"Set 4 miniaturi · Asad Elixir, Zanzibar, Bourran, Original",price:"199.98 lei",ml:"4 x 25ml",badge:"Bestseller",bg:"#FAF6F0",cat:"Seturi",img:"imgs/asad_set.jpg"},
+  {name:"Her Confession Lattafa",origin:"Lattafa · Dubai",notes:"Trandafir alb, mosc pudrat, vanilie, lemn de santal",price:"169.98 lei",ml:"100ml",badge:"Nou",bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/her_confession.jpg"},
+  {name:"His Confession Lattafa",origin:"Lattafa · Dubai",notes:"Oud negru, ambră, piele, lemn de cedru, mosc",price:"169.98 lei",ml:"100ml",badge:"Nou",bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/his_confession.jpg"},
+  {name:"Maahir Legacy Lattafa",origin:"Lattafa · Dubai",notes:"Lemn de santal alb, mosc, iris, cedru",price:"184.98 lei",ml:"100ml",badge:"Nou",bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/maahir_legacy.jpg"},
+  {name:"Maahir Black Edition",origin:"Lattafa · Dubai",notes:"Oud negru, patchouli, mosc, lemn de cedru",price:"184.98 lei",ml:"100ml",badge:"Nou",bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/maahir_black.jpg"},
+  {name:"Maahir Honor Lattafa",origin:"Lattafa · Dubai",notes:"Floral alb, mosc pudrat, ambră, santal",price:"184.98 lei",ml:"100ml",badge:"Nou",bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/maahir_honor.jpg"},
+  {name:"Eclaire Banoffi Lattafa",origin:"Lattafa · Dubai",notes:"Vanilie, caramel, mosc cald, santal",price:"189.99 lei",ml:"100ml",badge:"Nou",bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/eclaire_banoffi.jpg"},
+  {name:"Eclaire Pistache Lattafa",origin:"Lattafa · Dubai",notes:"Fistic, vanilie, mosc verde, lemn de santal",price:"189.99 lei",ml:"100ml",badge:"Nou",bg:"#FAF6F0",cat:"Parfumuri",img:"imgs/eclaire_pistache.jpg"},
+];;
+
+let cartItems=[], qty=1;
+const grid=document.getElementById('products-grid');
+
+function openCart(){
+  renderCart();
+  document.getElementById('cart-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCart(){
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeCartOutside(e){
+  if(e.target===document.getElementById('cart-overlay')) closeCart();
+}
+
+function renderCart(){
+  const container=document.getElementById('cart-items');
+  const footer=document.getElementById('cart-footer');
+  const empty=document.getElementById('cart-empty');
+  if(cartItems.length===0){
+    empty.style.display='block';
+    footer.style.display='none';
+    container.innerHTML='<div class="cart-empty">Coșul tău este gol</div>';
+    return;
+  }
+  empty.style.display='none';
+  footer.style.display='block';
+  let total=0;
+  container.innerHTML='';
+  cartItems.forEach((item,i)=>{
+    const price=parseFloat(item.price.replace(' lei','').replace(',','.'));
+    total+=price*item.qty;
+    const div=document.createElement('div');
+    div.className='cart-item';
+    div.innerHTML=
+      '<img class="cart-item-img" src="'+item.img+'" alt="'+item.name+'">'+
+      '<div class="cart-item-info">'+
+        '<div class="cart-item-name">'+item.name+'</div>'+
+        '<div class="cart-item-price">'+item.price+'</div>'+
+        '<div class="cart-item-qty">'+
+          '<button onclick="changeItemQty('+i+',-1)">−</button>'+
+          '<span>'+item.qty+'</span>'+
+          '<button onclick="changeItemQty('+i+',1)">+</button>'+
+        '</div>'+
+      '</div>'+
+      '<button class="cart-item-remove" onclick="removeItem('+i+')">✕</button>';
+    container.appendChild(div);
+  });
+  document.getElementById('cart-total-price').textContent=total.toFixed(2)+' lei';
+  updateCartBtn();
+}
+
+function changeItemQty(i,d){
+  cartItems[i].qty=Math.max(1,cartItems[i].qty+d);
+  renderCart();
+}
+function removeItem(i){
+  cartItems.splice(i,1);
+  renderCart();
+  updateCartBtn();
+}
+function updateCartBtn(){
+  const total=cartItems.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cart-btn').textContent='Cos ('+total+')';
+}
+function checkout(){
+  alert('Funcționalitate de plată în curând! Ne poți contacta pe WhatsApp pentru a finaliza comanda.');
+}
+
+products.forEach((p,i)=>{
+  const card=document.createElement('div');
+  card.className='product-card';
+  card.dataset.cat=p.cat;
+  const badge=p.badge?'<div class="product-badge">'+p.badge+'</div>':'';
+  card.innerHTML=
+    '<div class="product-img" style="background:'+p.bg+'" onclick="openModal('+i+')">'+
+      badge+
+      '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'+
+    '</div>'+
+    '<div class="product-info">'+
+      '<div class="product-origin">'+p.origin+'</div>'+
+      '<div class="product-name" onclick="openModal('+i+')">'+p.name+'</div>'+
+      '<div class="product-notes">'+p.notes+' · '+p.ml+'</div>'+
+      '<div class="product-footer">'+
+        '<div class="product-price">'+p.price+'</div>'+
+        '<button class="add-btn" onclick="addDirect(event,0)">+ Adaugă</button>'+
+      '</div>'+
+    '</div>';
+  grid.appendChild(card);
+});
+
+function filterCat(cat){
+  const cards=grid.querySelectorAll('.product-card');
+  let count=0;
+  cards.forEach(c=>{
+    const show=cat==='Toate'||c.dataset.cat===cat;
+    c.classList.toggle('hidden',!show);
+    if(show) count++;
+  });
+  document.getElementById('section-title').textContent=
+    cat==='Toate'?'Toate produsele':
+    cat==='Seturi'?'Seturi de Parfumuri':
+    cat==='Opulent'?'Colecția Opulent':
+    cat==='Jean Paul Gaultier'?'Jean Paul Gaultier · Testere':
+    cat==='Tom Ford'?'Tom Ford · Testere':'Parfumuri';
+  document.getElementById('products-count').textContent=count+' produse';
+  ['toate','seturi','opulent','parfumuri','jpg','tomford'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active',t===cat.toLowerCase());
+    const n=document.getElementById('nav-'+t);
+    if(n) n.classList.toggle('active',t===cat.toLowerCase());
+  });
+}
+
+function openModal(i){
+  const p=products[i];
+  document.getElementById('modal-img').src=p.img;
+  document.getElementById('modal-img-wrap').style.background=p.bg;
+  document.getElementById('modal-badge').innerHTML=p.badge?'<div class="modal-badge">'+p.badge+'</div>':'';
+  document.getElementById('modal-name').textContent=p.name;
+  document.getElementById('modal-origin').textContent=p.origin;
+  document.getElementById('modal-price').textContent=p.price;
+  document.getElementById('modal-ml').textContent=p.ml+' · Eau de Parfum';
+  document.getElementById('modal-notes').textContent=p.notes;
+  qty=1; document.getElementById('qty').textContent=1;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modal-overlay')||e.target.classList.contains('modal-close')){
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow='';
+  }
+}
+
+function changeQty(d){qty=Math.max(1,qty+d);document.getElementById('qty').textContent=qty;}
+function addToCart(){
+  const modal_name=document.getElementById('modal-name').textContent;
+  const modal_price=document.getElementById('modal-price').textContent;
+  const modal_img=document.getElementById('modal-img').src;
+  const existing=cartItems.find(i=>i.name===modal_name);
+  if(existing){existing.qty+=qty;}
+  else{cartItems.push({name:modal_name,price:modal_price,img:modal_img,qty:qty});}
+  updateCartBtn();
+  showToast();
+  closeModal();
+}
+function addDirect(e,i){
+  e.stopPropagation();
+  const p=products[i];
+  const existing=cartItems.find(item=>item.name===p.name);
+  if(existing){existing.qty++;}
+  else{cartItems.push({name:p.name,price:p.price,img:p.img,qty:1});}
+  updateCartBtn();
+  showToast();
+}
+function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+
+
+function openOrderForm() {
+  if(cartItems.length === 0) {
+    showToast();
+    return;
+  }
+  // Populate summary
+  const summaryDiv = document.getElementById('order-summary-items');
+  let total = 0;
+  summaryDiv.innerHTML = '';
+  cartItems.forEach(item => {
+    const price = parseFloat(item.price.replace(' lei','').replace(',','.'));
+    total += price * item.qty;
+    const d = document.createElement('div');
+    d.className = 'order-summary-item';
+    d.textContent = item.name + ' x' + item.qty + ' — ' + (price * item.qty).toFixed(2) + ' lei';
+    summaryDiv.appendChild(d);
+  });
+  // Check for free shipping offer
+  const freeShip = total >= 250;
+  const freeGift = total >= 350;
+  let totalText = 'Total: ' + total.toFixed(2) + ' lei';
+  if(freeShip) totalText += ' ✓ Transport GRATUIT';
+  if(freeGift) totalText += ' + Parfum CADOU 100ml';
+  document.getElementById('order-summary-total').textContent = totalText;
+  document.getElementById('order-body').innerHTML = document.getElementById('order-body').innerHTML;
+  document.getElementById('order-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOrderForm() {
+  document.getElementById('order-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function submitOrder() {
+  const name = document.getElementById('order-name').value.trim();
+  const phone = document.getElementById('order-phone').value.trim();
+  const judet = document.getElementById('order-judet').value.trim();
+  const address = document.getElementById('order-address').value.trim();
+  const email = document.getElementById('order-email').value.trim();
+  const obs = document.getElementById('order-obs').value.trim();
+
+  if(!name || !phone || !judet || !address) {
+    alert('Te rugăm completează toate câmpurile obligatorii!');
+    return;
+  }
+
+  let total = 0;
+  let itemsList = '';
+  cartItems.forEach(item => {
+    const price = parseFloat(item.price.replace(' lei','').replace(',','.'));
+    total += price * item.qty;
+    itemsList += item.name + ' x' + item.qty + ' = ' + (price * item.qty).toFixed(2) + ' lei\n';
+  });
+
+  const freeShip = total >= 250;
+  const freeGift = total >= 350;
+
+  const subject = encodeURIComponent('Comanda noua - Arabesti Shop - ' + name);
+  const body = encodeURIComponent(
+    'COMANDA NOUA - ARABESTI SHOP\n' +
+    '================================\n\n' +
+    'CLIENT:\n' +
+    'Nume: ' + name + '\n' +
+    'Telefon: ' + phone + '\n' +
+    'Email: ' + (email || 'necompletat') + '\n' +
+    'Judet: ' + judet + '\n' +
+    'Adresa: ' + address + '\n' +
+    'Observatii: ' + (obs || 'niciuna') + '\n\n' +
+    'PRODUSE:\n' +
+    itemsList + '\n' +
+    'TOTAL: ' + total.toFixed(2) + ' lei\n' +
+    (freeShip ? '✓ Transport GRATUIT\n' : 'Transport: de calculat\n') +
+    (freeGift ? '✓ Parfum CADOU 100ml inclus\n' : '') +
+    '\nPlata: Ramburs la livrare'
+  );
+
+  window.location.href = 'mailto:mihneaalexandru340@gmail.com?subject=' + subject + '&body=' + body;
+
+  // Show success
+  setTimeout(() => {
+    cartItems = [  {name:"Scandal Intense JPG",origin:"Jean Paul Gaultier · Tester",notes:"Floral fructat intens, miere, gardenie, mosc · Tester",price:"199.99 lei",ml:"80ml",badge:"Tester",bg:"#FAF6F0",cat:"Jean Paul Gaultier",img:"imgs/jpg_scandal_intense.jpg"},
+  {name:"Scandal Absolu JPG",origin:"Jean Paul Gaultier · Tester",notes:"Floral oriental, miere, trandafir, patchouli · Tester",price:"199.99 lei",ml:"50ml",badge:"Tester",bg:"#FAF6F0",cat:"Jean Paul Gaultier",img:"imgs/jpg_scandal_absolu.jpg"},
+  {name:"Scandal Le Parfum Homme JPG",origin:"Jean Paul Gaultier · Tester",notes:"Lemn de cedru, cuișoare, vanilie, mosc negru · Tester",price:"199.99 lei",ml:"100ml",badge:"Tester",bg:"#FAF6F0",cat:"Jean Paul Gaultier",img:"imgs/jpg_scandal_leparfum.jpg"},
+  {name:"Scandal JPG",origin:"Jean Paul Gaultier · Tester",notes:"Floral fructat, miere, gardenie, patchouli · Tester",price:"199.99 lei",ml:"80ml",badge:"Tester",bg:"#FAF6F0",cat:"Jean Paul Gaultier",img:"imgs/jpg_scandal_roz.jpg"},
+  {name:"Gaultier Divine Le Parfum",origin:"Jean Paul Gaultier · Tester",notes:"Floral lemnos, vanilie, ambră, mosc cald · Tester",price:"199.99 lei",ml:"100ml",badge:"Tester",bg:"#FAF6F0",cat:"Jean Paul Gaultier",img:"imgs/jpg_divine_leparfum.jpg"},
+  {name:"Gaultier Divine EDP",origin:"Jean Paul Gaultier · Tester",notes:"Floral solar, iris, santal, mosc auriu · Tester",price:"199.99 lei",ml:"100ml",badge:"Tester",bg:"#FAF6F0",cat:"Jean Paul Gaultier",img:"imgs/jpg_divine_edp.jpg"},
+  {name:"Le Beau Paradise Garden JPG",origin:"Jean Paul Gaultier · Tester",notes:"Tropical fructat, nucă de cocos, frangipani, mosc · Tester",price:"199.99 lei",ml:"125ml",badge:"Tester",bg:"#FAF6F0",cat:"Jean Paul Gaultier",img:"imgs/jpg_lebeau_paradise.jpg"},
+  {name:"Le Male Elixir JPG",origin:"Jean Paul Gaultier · Tester",notes:"Lemnos oriental, lavandă, vanilie, mosc cald · Tester",price:"199.99 lei",ml:"125ml",badge:"Tester",bg:"#FAF6F0",cat:"Jean Paul Gaultier",img:"imgs/jpg_lemale_elixir.jpg"},
+  {name:"Le Male Le Parfum JPG",origin:"Jean Paul Gaultier · Tester",notes:"Lavandă, cardamom, vanilie, mosc negru · Tester",price:"199.99 lei",ml:"125ml",badge:"Tester",bg:"#FAF6F0",cat:"Jean Paul Gaultier",img:"imgs/jpg_lemale_leparfum.jpg"},
+  {name:"Le Beau JPG",origin:"Jean Paul Gaultier · Tester",notes:"Aquatic fresh, nucă de cocos, cedru, mosc · Tester",price:"199.99 lei",ml:"125ml",badge:"Tester",bg:"#FAF6F0",cat:"Jean Paul Gaultier",img:"imgs/jpg_lebeau.jpg"},
+  {name:"Tom Ford Black Orchid",origin:"Tom Ford · Tester",notes:"Orhidee neagră, trufe, patchouli, ylang-ylang · Tester",price:"209.99 lei",ml:"100ml",badge:"Tester",bg:"#FAF6F0",cat:"Tom Ford",img:"imgs/tf_black_orchid.jpg"},
+  {name:"Tom Ford Tobacco Vanille",origin:"Tom Ford · Tester",notes:"Tutun, vanilie, cacao, lemn de trandafir · Tester",price:"209.99 lei",ml:"100ml",badge:"Tester",bg:"#FAF6F0",cat:"Tom Ford",img:"imgs/tf_tobacco.jpg"},
+  {name:"Tom Ford Vanilla Sex",origin:"Tom Ford · Tester",notes:"Vanilie, mosc cald, lemn de santal, ambră · Tester",price:"209.99 lei",ml:"100ml",badge:"Tester",bg:"#FAF6F0",cat:"Tom Ford",img:"imgs/tf_vanilla_sex.jpg"},
+  {name:"Tom Ford Lost Cherry",origin:"Tom Ford · Tester",notes:"Cireșe, migdale, lichior, mosc, lemn de trandafir · Tester",price:"209.99 lei",ml:"100ml",badge:"Tester",bg:"#FAF6F0",cat:"Tom Ford",img:"imgs/tf_lost_cherry.jpg"},
+];
+    updateCartBtn();
+    closeOrderForm();
+    document.getElementById('cart-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+    const t = document.getElementById('toast');
+    t.textContent = 'Comanda trimisă! ✓';
+    t.classList.add('show');
+    setTimeout(() => { t.classList.remove('show'); t.textContent = 'Adăugat în coș ✓'; }, 3000);
+  }, 1000);
+}
+
+// Show popup after 2 seconds
+setTimeout(() => {
+  document.getElementById('popup-overlay').style.display = 'flex';
+}, 2000);
+function closePopup() {
+  document.getElementById('popup-overlay').style.display = 'none';
+}
+</script>
+</body>
+</html>
